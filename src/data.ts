@@ -105,6 +105,10 @@ export type PortfolioProject = {
   highlights: string[];
   repo: string;
   live: string;
+  /** Shown instead of "Go Live · soon" when there is no public link on purpose. */
+  liveNote?: string;
+  /** Status line in the info panel when the repository is private. */
+  visibility?: string;
   desc: string;
   stack: string;
   details?: { title: string; items: string[] }[];
@@ -241,6 +245,43 @@ export const projects: PortfolioProject[] = [
     ],
   },
   {
+    name: "Trading Platform",
+    status: "Private project · in production",
+    ownership: "Sole developer: architecture, analysis engine, backend, web and mobile apps, infrastructure and operations.",
+    highlights: [
+      "Price-action analysis across forex, metals and crypto on 1-minute to weekly timeframes, with one candle source shared by history, live scanning and backtests.",
+      "Automated trade execution to MetaTrader 5 accounts (demo), one sandboxed terminal per account, with per-account position sizing and broker-side stop updates.",
+      "Risk controls: drawdown halt that accounts for deposits and withdrawals, configurable safety rules and shadow variants evaluated before they go live.",
+      "Multi-user SaaS: role-based access, per-user data scoping enforced by a test that calls every API as another user, subscriptions with manual and Binance-verified payments.",
+      "Large-scale walk-forward backtest (16 symbols, 9 years, every timeframe) running as a background job with automatic recovery.",
+      "Web app with charting (31 drawing tools, 50 indicators), a server-rendered marketing site, and an iOS/Android app with push notifications.",
+      "Runs on a Linux server with Docker, nginx, PostgreSQL 18 and Redis; CI builds images on GitHub Actions; encrypted nightly backups and an admin operations console.",
+    ],
+    repo: "",
+    live: "",
+    liveNote: "Demo on request",
+    visibility: "private repository · demo on request",
+    desc: "Analysis and automated trading platform for forex, metals and crypto: market scanning, trade setups, risk management, broker execution through MetaTrader 5, and web, mobile and admin apps.",
+    stack: "Python 3.13, FastAPI, PostgreSQL 18, Redis, React 19, TypeScript, Vite, Expo (React Native), Docker, GitHub Actions",
+  },
+  {
+    name: "Marketplace",
+    status: "Full-stack application · live demo",
+    ownership: "Designed and built the whole platform: storefront, seller centre, admin console, API, database and deployment.",
+    highlights: [
+      "One checkout across many stores: each order splits into per-store sub-orders with their own shipping, cancellation and refunds, and a 10% platform commission.",
+      "Seller payouts with IBAN validation, return-window holds and refund clawback, recorded under a lock so nothing is paid twice.",
+      "ZATCA simplified tax invoices with QR codes and credit notes, plus UBL 2.1 XML export.",
+      "Arabic and English with full RTL, SAR pricing with VAT, Nafath identity verification (sandbox) and a Moyasar payment integration.",
+      "Concurrency-safe stock reservation, audit logging and 166 integration tests against a real PostgreSQL database.",
+      "Serverless deployment on Vercel with Neon PostgreSQL and Blob image storage; guided tours on every seller and admin page.",
+    ],
+    repo: "Marketplace",
+    live: "https://marketplace-web-mauve.vercel.app",
+    desc: "Multi-vendor e-commerce platform for Saudi Arabia with Admin, Seller and Buyer roles, per-store sub-orders, seller payouts, ZATCA e-invoicing and Arabic/English. Demo accounts are on the login page.",
+    stack: "Next.js 16, React 19, TypeScript, Node.js, Express 5, PostgreSQL, Prisma 7, Vercel",
+  },
+  {
     name: "Inventory-POS",
     status: "Full-stack application",
     ownership: "Designed and implemented the frontend, API and database.",
@@ -249,16 +290,6 @@ export const projects: PortfolioProject[] = [
     live: "",
     desc: "Multi-cashier point-of-sale and inventory system. Sales complete atomically with row-level locking, sale numbers are concurrency-safe, and receipts are thermal-printer ready.",
     stack: "Node.js, TypeScript, React, PostgreSQL, Prisma, Tailwind CSS",
-  },
-  {
-    name: "Marketplace",
-    status: "Full-stack application",
-    ownership: "Designed and implemented the application across the frontend, backend and shared types.",
-    highlights: ["Admin, supplier and buyer workflows.", "TypeScript monorepo with shared contracts.", "Audit logging and concurrency-aware commerce operations."],
-    repo: "Marketplace",
-    live: "",
-    desc: "Multi-vendor e-commerce platform with Admin, Supplier and Buyer roles, concurrency-safe operations, audit logging and a type-safe monorepo.",
-    stack: "Next.js 14, TypeScript, Node.js, Express, PostgreSQL, Prisma",
   },
   {
     name: "Task-Manager",

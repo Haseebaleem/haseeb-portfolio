@@ -205,7 +205,7 @@ function Projects() {
                 {p.live ? (
                   <a className={`${btn} border border-ink`} href={p.live} target="_blank" rel="noreferrer">Go Live</a>
                 ) : (
-                  <span aria-disabled="true" title="Live link coming soon" className={`${btn} cursor-not-allowed border border-line text-mute/60`}>Go Live · soon</span>
+                  <span aria-disabled="true" title={p.liveNote ?? "Live link coming soon"} className={`${btn} cursor-not-allowed border border-line text-mute/60`}>{p.liveNote ?? "Go Live · soon"}</span>
                 )}
               </div>
             </div>
@@ -217,7 +217,7 @@ function Projects() {
               <p className="mt-2 text-mute">name: {p.name}</p>
               {stack.length > 0 && <p className="text-mute">stack:</p>}
               {stack.map((s) => <p key={s}>&nbsp;&nbsp;+ {s}</p>)}
-              <p className="mt-2 text-mute">status: {p.repo ? "public repository" : "private company project"}</p>
+              <p className="mt-2 text-mute">status: {p.repo ? "public repository" : p.visibility ?? "private company project"}</p>
             </div>
           </div>
           <div className="mt-10 flex gap-2">
