@@ -287,8 +287,8 @@ export const projects: PortfolioProject[] = [
     ownership: "Designed and implemented the frontend, API and database.",
     highlights: ["Atomic sales transactions with row-level stock locking.", "Owner and cashier roles, stock movements and audit history.", "Thermal-print receipts and concurrency-safe sale numbers."],
     repo: "Inventory-POS",
-    live: "",
-    desc: "Multi-cashier point-of-sale and inventory system. Sales complete atomically with row-level locking, sale numbers are concurrency-safe, and receipts are thermal-printer ready.",
+    live: "https://inventory-pos-web.vercel.app",
+    desc: "Multi-cashier point-of-sale and inventory system. Sales complete atomically with row-level locking, sale numbers are concurrency-safe, and receipts are thermal-printer ready. Demo owner and cashier logins are on the login page.",
     stack: "Node.js, TypeScript, React, PostgreSQL, Prisma, Tailwind CSS",
   },
   {
