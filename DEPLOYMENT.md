@@ -19,7 +19,7 @@ The following apps currently have local backends only. Their portfolio entries i
 
 | Project | Hosting prerequisites |
 | --- | --- |
-| Inventory-POS | Node API, PostgreSQL, durable image upload storage, owner seed credentials |
+| Inventory-POS | Live: https://inventory-pos-web.vercel.app (v2, Vercel + Neon) |
 | Marketplace | Node API, PostgreSQL, durable image upload storage, Next.js frontend |
 | Task-Manager | Persistent Node HTTP/Socket.io server and PostgreSQL |
 | NewsHub | Laravel/PHP runtime, PostgreSQL and server-side news-provider key |
