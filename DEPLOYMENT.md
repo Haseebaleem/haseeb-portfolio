@@ -21,7 +21,7 @@ The following apps currently have local backends only. Their portfolio entries i
 | --- | --- |
 | Inventory-POS | Live: https://inventory-pos-web.vercel.app (v2, Vercel + Neon) |
 | Marketplace | Node API, PostgreSQL, durable image upload storage, Next.js frontend |
-| Task-Manager | Persistent Node HTTP/Socket.io server and PostgreSQL |
+| Task-Manager | Live: https://task-manager-web-gray.vercel.app (v2, Vercel + Render API/Socket.io + Neon) |
 | NewsHub | Laravel/PHP runtime, PostgreSQL and server-side news-provider key |
 | Auth-Boilerplate | Node API and PostgreSQL; API starter rather than a standalone frontend |
 | Inkwell | Node API and MongoDB; current source implements auth and workspace foundation |
